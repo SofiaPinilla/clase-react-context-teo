@@ -30,6 +30,22 @@ export const UserProvider = ({ children }) => {
       localStorage.setItem("user", JSON.stringify(res.data.user));
     }
   };
+  
+  const logout = async () => {
+    const token = localStorage.getItem("token");
+    const res = await axios.delete(API_URL + "/logout", {
+      headers: {
+        Authorization: "Bearer " + token,
+      },
+    });
+    const action = {
+      type: "LOGOUT"
+    };
+    dispatch(action);
+    if (res.data) {
+      localStorage.clear();
+    }
+  };
 
   return (
     <UserContext.Provider
@@ -37,6 +53,7 @@ export const UserProvider = ({ children }) => {
         token: state.token,
         user: state.user,
         login,
+        logout
       }}
     >
       {children}
